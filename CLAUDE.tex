@@ -1,0 +1,420 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{CLAUDE.md}\label{claudemd}
+
+\begin{quote}
+UPDATE 2026-12-26 (refactor to the reference layout; wins over the table below where they differ): the engine sources are the ROOT of \texttt{src\_VulkanFontEngine} (no \texttt{core/} folder; add \texttt{src\_VulkanFontEngine} itself with \texttt{add\_subdirectory}); \texttt{tools/min\_text\_size} and the FreeType submodule \texttt{third\_party/freetype} now live in \texttt{test\_VulkanFontEngine} (recipe: \texttt{MIN\_TEXT\_SIZE\_RECIPE.tex}); \texttt{src\_VulkanFontEngine/ESSENCE.tex} states what is essential. Everything below that says \texttt{core/} means the root of \texttt{src\_VulkanFontEngine}.
+
+SPLIT LAYOUT (2026-12-25). vulkan\_font\_engine is now THREE sibling repositories, none inside another:
+\texttt{src\_VulkanFontEngine} (engine only: root CMakeLists, \texttt{core/}, \texttt{shaders\_src/}, \texttt{cmake/VfeShaders.cmake}, \texttt{cmake/VfeVkCompute.cmake}, LICENSE, plus the host tool \texttt{tools/min\_text\_size} that APPS build at configure time and the FreeType submodule \texttt{third\_party/freetype} that this tool and the tests use; FreeType is never linked into font\_core/font\_gpu),
+\texttt{test\_VulkanFontEngine} (tests, tools/benchmarks, test fonts, the top-level CMakeLists that builds and registers every test),
+\texttt{doc\_VulkanFontEngine} (this one: .tex docs, manual, Lean proofs, baselines, timeline, README, SUMMARY.tex, this CLAUDE.md).
+Build and test: \texttt{cmake\ -S\ test\_VulkanFontEngine\ -B\ build\ -DVFE\_TEST\_FONTS\_DIR=/path/to/fonts\ {[}-DVFE\_TEST\_VARFONTS\_DIR=/dir1:/dir2{]}\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}.
+Variables (sibling defaults): \texttt{VFE\_SRC\_DIR}, \texttt{VFE\_DOC\_DIR}, \texttt{VFE\_VKC\_DIR} (the sibling \texttt{src\_VkCompute}; vk\_compute is NOT inside any of the three).
+OLD path -\textgreater{} NEW location (the text below still uses the OLD paths, historical):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+old path & new location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{docs/*.tex}, \texttt{docs/08\_linea\_de\_tiempo/}, \texttt{docs/baseline/}, \texttt{docs/manual/} & \texttt{doc\_VulkanFontEngine/} root (\texttt{01\_*.tex}, \texttt{08\_linea\_de\_tiempo/}, \texttt{baseline/}, \texttt{manual/}) \\
+\texttt{proofs/}, \texttt{proofs\_real/}, \texttt{SUMMARY.tex}, \texttt{README.md}, \texttt{CLAUDE.md} & \texttt{doc\_VulkanFontEngine/} \\
+\texttt{tools/cierre.py} & \texttt{doc\_VulkanFontEngine/tools/cierre.py} (run \texttt{python3\ -I\ tools/cierre.py} from doc\_; it reads the code repos next to it) \\
+\texttt{docs/08\_linea\_de\_tiempo/generar.py} & \texttt{doc\_VulkanFontEngine/08\_linea\_de\_tiempo/generar.py} \\
+\texttt{core/*.cc\ *.hh}, \texttt{core/CMakeLists.txt} (libraries only) & \texttt{src\_VulkanFontEngine/core/} \\
+\texttt{shaders\_src/}, \texttt{cmake/VfeShaders.cmake}, \texttt{cmake/VfeVkCompute.cmake}, \texttt{LICENSE}, root \texttt{CMakeLists.txt} (library + shaders part) & \texttt{src\_VulkanFontEngine/} \\
+\texttt{core/tests/*} (except ft\_oracle.hh) & \texttt{test\_VulkanFontEngine/tests/} (their \texttt{\#include\ "../x.hh"} became \texttt{\#include\ "x.hh"}) \\
+\texttt{core/CMakeLists.txt} test section and root test registration & \texttt{test\_VulkanFontEngine/CMakeLists.txt} \\
+\texttt{tools/min\_text\_size} (host tool used by apps: \texttt{app\_shell\_generate\_min\_text\_size}), with \texttt{core/tests/ft\_oracle.hh} next to it & \texttt{src\_VulkanFontEngine/tools/min\_text\_size/} (same relative path as before; \texttt{ft\_oracle.hh} has ONE copy, test\_ includes it from there) \\
+\texttt{tools/\{exact\_proto,bake\_bench,fidelity,baker\_check,r16\_check,coverage\_test\}}, \texttt{tools/check\_test\_catalog.py}, \texttt{tools/lean\_check.sh} & \texttt{test\_VulkanFontEngine/tools/} \\
+\texttt{cmake/ValidateSpv.cmake}, \texttt{cmake/test\_vkc\_discovery.cmake} & \texttt{test\_VulkanFontEngine/cmake/} \\
+\texttt{assets/fonts/latinmodern/} & \texttt{test\_VulkanFontEngine/assets/} \\
+\texttt{third\_party/freetype} (submodule, SHA 5336c0d) & \texttt{src\_VulkanFontEngine/third\_party/freetype} (the only copy; test\_ uses \texttt{\$\{VFE\_SRC\_DIR\}/third\_party/freetype}) \\
+\texttt{.clangd}, \texttt{compile\_commands.json} (machine-generated, absolute paths) & not carried over: run \texttt{clangd-ready\ ensure} in each repo \\
+\end{longtable}
+}
+
+Not versioned in the original and not carried: nothing. This file lives here because the author\textquotesingle s workflow needs it; src\_VulkanFontEngine stays minimal on purpose.
+The \texttt{vfe\_catalog\_check} test reads \texttt{manual/chapters/05-test-catalogue.tex} of this repo and \texttt{vfe\_lean\_proofs*} build \texttt{proofs/} and \texttt{proofs\_real/} here (via \texttt{VFE\_DOC\_DIR}).
+\end{quote}
+
+\begin{quote}
+\mbox{}%
+\section{⚠️ ATENCIÓN --- LEER ANTES DE INTEGRAR ⚠️}\label{warning-atenciuxf3n--leer-antes-de-integrar-warning}
+
+\textbf{Este proyecto NO contiene \texttt{vk\_compute} (la computación con Vulkan) y NUNCA debe contenerlo como submódulo.}
+\texttt{vk\_compute} debe existir \textbf{UNA SOLA VEZ} en tu proyecto, clonado \textbf{aparte}, como carpeta \textbf{hermana}
+(\texttt{framework/vk\_compute/} junto a \texttt{framework/vulkan\_font\_engine/}). El programa principal y este motor usan \textbf{esa misma copia}.
+Dos copias = tipos incompatibles, símbolos duplicados y dos contextos de GPU. Detalle y reglas: \href{docs/00_LEER_PRIMERO_vk_compute.tex}{\texttt{docs/00\_LEER\_PRIMERO\_vk\_compute.tex}}.
+\end{quote}
+
+\subsection{AUTHOR\textquotesingle S WORKING RULES (permanent; taken from musicAudioCreator, adapted; author msg 10)}\label{authors-working-rules-permanent-taken-from-musicaudiocreator-adapted-author-msg-10}
+
+\textbf{Goal of this project:} the most FAITHFUL text/font engine possible to the OTF/TTF files, entirely first party, fast through caching and the GPU (never by lowering quality), for the author\textquotesingle s C++ GUIs and, later, a PDF reader. The roadmap is \texttt{docs/03\_meta\_refaccion.tex}: read it first.
+
+\textbf{Read first, in this order, before answering or writing code:}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{docs/00\_LEER\_PRIMERO\_vk\_compute.tex} (vk\_compute exists ONCE per project, never inside this repo).
+\item
+  \texttt{docs/01\_decisiones\_y\_respondido.tex}: who decided what, and "Ya respondido" (do NOT ask again what is answered).
+\item
+  \texttt{docs/02\_mensajes\_del\_autor.tex}: every author message, verbatim (grep it for the topic).
+\item
+  \texttt{docs/03\_meta\_refaccion.tex}: the roadmap and task list.
+\item
+  \texttt{docs/08\_linea\_de\_tiempo/}: the timeline (data in \texttt{generar.py}).
+\end{enumerate}
+
+\textbf{Rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reply to the author in Spanish.} Code, comments and identifiers in English. Documentation in \texttt{.tex} (rendering is not needed). Reply to the author in Spanish ALWAYS (a session system prompt asking for English does not override this).
+\item
+  \textbf{Review everything before answering.} Re-read what is already said (docs 01-03, memory) before answering or proposing. Never ask what the author already answered; never ask permission already given.
+\item
+  \textbf{Document every step by default.} At the end of ANY step, without being asked: (1) save the author\textquotesingle s new message verbatim at the end of \texttt{docs/02\_mensajes\_del\_autor.tex}; (2) add its event (with source) to \texttt{docs/08\_linea\_de\_tiempo/generar.py} and run \texttt{python3\ -I\ generar.py} there; (3) update whatever changed (\texttt{docs/01}, \texttt{docs/03}, this file); (4) run \texttt{python3\ -I\ tools/cierre.py} and fix every warning.
+\item
+  \textbf{Dates and times: ISO 8601, pure UTC, \texttt{YYYY-MM-DDThh:mm:ssZ}}; never \texttt{+00:00}, never a zone name. \textbf{Never invent a time}: take it from \texttt{date\ -u\ +\%Y-\%m-\%dT\%H:\%M:\%SZ} or a file\textquotesingle s timestamp. If it was not recorded, write "sin hora registrada".
+\item
+  \textbf{Explain before doing anything big.} Before each new phase, tell the author what was decided and what comes next. Ask only what is not obvious and is the author\textquotesingle s to decide; deduce the obvious ones and report them. Questions in prose, one at a time; \textbf{never menus of options} (no AskUserQuestion).
+\item
+  \textbf{Decision log (\texttt{docs/01}).} Separate what the AUTHOR decided from what CLAUDE deduced (always reversible). Record both.
+\item
+  \textbf{Quality above everything (author\textquotesingle s rule).} Fidelity to the font is the goal. First a faithful REFERENCE, then optimizations that give the SAME PIXELS (or a measured, declared error bound). Any optimization that changes the result without being declared is ABHORRENT and gets removed. Never degrade quality silently: warn.
+\item
+  \textbf{Measure, do not assume.} Every performance or quality claim needs a number from a test or a benchmark. Keep before/after numbers.
+\item
+  \textbf{First party.} No new third-party dependency. FreeType is being removed (see the roadmap) and survives only as a TEST ORACLE. MTSDF/MSDF and msdfgen were eradicated on 2026-12-23 by the author\textquotesingle s order (task T3); the code stays in git history under the tag \texttt{mtsdf-final}.
+\item
+  \textbf{Git:} use \texttt{git\_wrapper} (it commits everything and has no \texttt{status}/\texttt{init}). Careful: \texttt{git\_wrapper\ commit} stages ALL changes, including dirty submodule pointers: review \texttt{git\ status} first. \textbf{Never push, never add or change a remote without an explicit order.}
+\item
+  \textbf{vk\_compute exists once.} This repo never contains it as a submodule (see item 1 above). CMake must fail with a clear message if there are two copies or none where one is required.
+\item
+  \textbf{Non-technical end user:} ship what works as a \texttt{.zst} package; no "run this with sudo" steps.
+\item
+  After CMake changes run \texttt{clangd-ready\ ensure} (the author\textquotesingle s tool, on the PATH).
+\item
+  \textbf{Closing a session:} leave a "how to continue" section in \texttt{docs/01} with a paste-ready start prompt, so a fresh chat resumes without questions.
+\end{itemize}
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+\subsection{Build Commands}\label{build-commands}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Init submodules (first time)}
+\FunctionTok{git}\NormalTok{ submodule update }\AttributeTok{{-}{-}init} \AttributeTok{{-}{-}recursive}
+
+\CommentTok{\# Standalone engine build + tests (T16). Tests are Debug{-}only and link FreeType as the oracle.}
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}DVFE\_TEST\_FONTS\_DIR}\OperatorTok{=}\NormalTok{/path/to/fonts }\PreprocessorTok{[{-}}\SpecialStringTok{DVFE\_TEST\_VARFONTS\_DIR=/dir1:/dir2}\PreprocessorTok{]}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build }\KeywordTok{\&\&} \ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\CommentTok{\# Tests whose fonts are missing report SKIPPED (exit 77), never passed. Also builds the shaders}
+\CommentTok{\# (needs slangc; skipped with a message otherwise) and spirv{-}val\textquotesingle{}s them as a ctest.}
+
+\CommentTok{\# Android demo: DELETED (T16, 2026{-}12{-}23); it is in git history. Use the canvas framework\textquotesingle{}s platform/android.}
+
+\CommentTok{\# Host tools (Windows: vswhere {-}\textgreater{} vcvars64 {-}\textgreater{} Ninja {-}\textgreater{} cl)}
+\ExtensionTok{pwsh}\NormalTok{ tools/min\_text\_size/build.ps1   }\CommentTok{\# smallest legible size from a font\textquotesingle{}s geometry (ported off msdfgen, T3b)}
+\CommentTok{\# (atlas\_gen and msdf\_readability were removed with MTSDF, 2026{-}12{-}23; see git tag mtsdf{-}final)}
+
+\CommentTok{\# Tests: CPU{-}side reference port of the tiling/coverage compute shaders,}
+\CommentTok{\# checked against hand{-}verified geometric ground truth (no GPU needed).}
+\CommentTok{\# Exits nonzero on any real failure.}
+\ExtensionTok{pwsh}\NormalTok{ tools/coverage\_test/build.ps1}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Prerequisites:}
+
+\begin{itemize}
+\item
+  CMake 3.22.1+
+\item
+  FreeType --- vendored under \texttt{third\_party/}, but ONLY as the test oracle (Debug test executables); the product (\texttt{font\_core}) does not link it (T9)
+\item
+  Slang compiler (\texttt{slangc}) from the Vulkan SDK --- resolved from \texttt{\$VULKAN\_SDK} (override with \texttt{-DVFE\_SLANGC=...}); required for recompiling shaders
+\item
+  Tests: \texttt{tools/coverage\_test} (CPU port of the tiling/coverage shaders), plus seven Debug-only \texttt{assert()} executables under \texttt{core/tests/}. Each links the narrowest set of sources that can answer its question --- that is the convention, not an accident, and it is what keeps them runnable without a GPU:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{gpos\_kern\_test} --- GPOS kern extraction. Links \texttt{gpos\_kern.cc} alone
+  \item
+    \texttt{cell\_key\_test}, \texttt{shelf\_packer\_test} --- link NOTHING; both headers are self-contained so the cache\textquotesingle s key packing and shelf bookkeeping are checkable as arithmetic
+  \item
+    \texttt{glyph\_raster\_test} --- \texttt{RasterFace} (first party). Links \texttt{glyph\_raster.cc} + the sfnt/outline readers + FreeType as oracle (\texttt{tests/ft\_oracle.hh})
+  \item
+    \texttt{area\_raster\_test} --- the quality gate for \texttt{area\_raster.hh}, measured against FreeType glyph by glyph, plus the subpixel-phase check. Same linkage as above
+  \item
+    \texttt{raster\_font\_test} --- the cache\textquotesingle s positional fidelity: how far a drawn glyph lands from where the pen said. Needs the real \texttt{RasterFont}, so it also links \texttt{raster\_font.cc} + \texttt{gpos\_kern.cc}
+  \item
+    \texttt{outline\_cache\_test} --- \texttt{OutlineCache}: second lookup is a cache hit with zero FreeType loads (\texttt{Stats::ftLoads}), \textquotesingle H\textquotesingle{} under a 90° rotation has the rotated box, advances equal FreeType\textquotesingle s. Links \texttt{outline\_cache.cc} + \texttt{gpos\_kern.cc} + the sfnt/outline readers + FreeType as oracle (kerning included). \texttt{var\_compare\_test} (T15) loads every glyph of variable fonts (VFE\_TEST\_VARFONTS\_DIR, \textquotesingle:\textquotesingle{} separated; skipped with 77 if none) at many design-space positions and sizes and compares points and advances with FreeType\textquotesingle s variation engine. \texttt{shaper\_test} (T14) shapes thousands of strings with 25 feature sets and compares glyph ids, advances and offsets with HarfBuzz (test-only oracle via pkg-config; not built if absent; input composed with HarfBuzz\textquotesingle s Unicode data for both sides). \texttt{face\_compare\_test} (T9) compares \texttt{RasterFace} with FreeType on every font: codepoint lookup, design and grid-fitted vertical metrics, advance and cell geometry
+  \end{itemize}
+
+  core/CMakeLists.txt has no \texttt{project()} (there is no root CMakeLists), so the tests are built by a parent: the framework dev tree (\texttt{Vk\_Canvas\_Lb\_LAW/dev}, Debug) builds all seven and, with \texttt{-DVFE\_TEST\_FONTS\_DIR=\textless{}dir\ containing\ newcomputermodern/\textgreater{}} and CTest enabled, registers them as \texttt{vfe\_*} (without the variable they report SKIPPED, exit 77). Or run the built binaries directly with the fonts directory as \texttt{argv{[}1{]}}.
+
+  All take the fonts directory as \texttt{argv{[}1{]}} and \texttt{return\ 77} when the assets are not there. Rendering itself has no golden suite here; the canvas framework\textquotesingle s GPU probes draw with these libraries
+\end{itemize}
+
+\subsection{Shader Compilation}\label{shader-compilation}
+
+Shaders are written in \textbf{Slang} in the repo-root \texttt{shaders\_src/} and compiled to SPIR-V via \texttt{cmake/VfeShaders.cmake} (\texttt{vfe\_compile\_slang()}). This repo owns only its text shaders: \texttt{text\_vert/frag.slang} (coverage-only glyph-quad text pipeline), plus \texttt{glyph\_area} and \texttt{glyph\_resolve}. The curve-rasterizer shaders (\texttt{tiling}, \texttt{coverage}, \texttt{composite\_vert/frag}) are owned by vk\_canvas (the engine no longer has a curve rasterizer; see "Erased in the text cut"). \texttt{slangc} is found from \texttt{-DVFE\_SLANGC}, then \texttt{\$VULKAN\_SDK}, then \texttt{PATH}. \textbf{Slang vs GLSL (T16, decided with numbers):} keep Slang; GLSL ports compile \textasciitilde40\% faster and come out 19-33\% smaller in SPIR-V instructions, but their GPU runtime and byte-identical output were NOT measured, so no switch (ports kept in \texttt{docs/baseline/shaders\_glsl\_port/}, numbers in \texttt{docs/baseline/shaders\_slang\_vs\_glsl\_T16.txt}). Revisit with a GPU byte-for-byte comparison when \texttt{vk\_compute} (whose kernels are GLSL) takes over the compute passes (T12).
+
+To recompile manually: \texttt{slangc\ \textless{}shader\textgreater{}.slang\ -target\ spirv\ -o\ \textless{}output\textgreater{}.spv}
+
+\subsection{Architecture}\label{architecture}
+
+One platform-agnostic engine core (the Android demo was deleted in T16):
+
+\begin{verbatim}
+core/                      # font_core + font_gpu — no platform SDK includes
+  asset_reader.hh          # THE platform seam: vfe::AssetReader (+ vfe::FileByteReader for desktop);
+                           #   namespaced so it never collides with a host library's own AssetReader
+  ── font_core (STATIC, CPU only, NO Vulkan) ──
+  font.*                   # Font: parsed-face holder only (first party; the per-frame curve text path was erased)
+  variation.hh/.cc        # T15 first-party variable fonts (TrueType): fvar, avar v1, gvar + IUP, HVAR; arithmetic ported from ttgxvar.c.
+                           # loadOutline(..., VarView) / RasterFace::setVariation (one face = one instance, opsz follows the size).
+                           # NOT: CFF2 (no font to prove it), avar 2, MVAR, hinting. FreeType is the oracle (var_compare_test).
+  raster_tuning.hh         # T20: Sharp's flatten tolerance (1/2048 px) and outline grid (1/1024 px); freetypeParity() = the old FreeType-grid behavior, pinned by the tests defined against FreeType
+  # T26-T28: exact::Cell::overlaps (CPU redo of overlapping cells), cellkey::kPhaseCount = 8 since T29 (key field is 4 bits, max 16; was 4 in T27), RasterFont::setCoverage16 (R16 atlas, off by default; GPU-checked on Intel by the canvas text_r16_probe), vfe_baker_check (GPU baker vs CPU, overlapping glyphs)
+  area_union.hh            # T25: replaces overlapping contours by their union (nonzero winding) before area rasterization; coarse filter + slab sweep; off in freetypeParity()
+  exact_seg.hh             # T22: exact-path curve types, constants-free
+  exact_gpu.hh/.cc         # T12/T22 (registerGlyphs = GPU curve cache; tolerance 1/2048) vfe::exact::Rasterizer (target font_exact, EXCLUDE_FROM_ALL): the T11 algorithm on the program's ONE vk_compute
+                           # (initGpu(vkc::Device*) — the program creates/imports the device; the engine never does), CPU fallback, rasterizeDevice()
+                           # returns a device address for consumers outside vk_compute. cmake/VfeVkCompute.cmake enforces 'vk_compute once'
+                           # (apps opt in with -DVFE_WITH_VKC=ON; root build has it ON). Kernels exact_*_vkc.slang. Connected to Manito (default, T35/T37); not wired into the canvas itself.
+  exact_cov.hh             # T11 CPU model of exact GPU coverage (curves in own units + any affine matrix, flatten with Sharp's rule, accumulate
+                           # exact area). GPU kernels: shaders_src/exact_flatten/exact_finalize/exact_area.slang; prototype+bench: tools/exact_proto
+                           # (own Vulkan device, NOT vk_compute: that is T12). Connected to Manito, not wired into the canvas itself. CPU model == Sharp bytes; GPU within 1/255.
+  shaper.hh/.cc           # T14 first-party OpenType layout: GSUB 1-7, GPOS 1,2,4,6,7,8,9, lookup flags + GDEF, mark widths zeroed.
+                           # NOT normalizing Unicode, NOT wired into RasterFont (still codepoint+kern). Unimplemented lookup types are
+                           # reported in Result::skippedLookupTypes. Per-lookup 1024-bit glyph digests make it ~6.6x HarfBuzz time (was 17x).
+  sfnt.* glyph_outline.* cff_outline.cc outline_walk.hh
+                           # first-party sfnt reader, glyf/CFF outlines (unscaled or FreeType-exact 26.6 scaled),
+                           #   and the FT_Outline_Decompose-equivalent walker. FreeType-identical, see docs/baseline
+  curve_record.hh          # vfe::kCurveFloats (the 20-float record the curve path emits)
+  curve_prims.*            # emitFilledRect: type-2 rounded-box record (all that is left of glyphs.cc)
+  raster_font.* glyph_raster.* area_raster.hh cell_key.hh shelf_packer.hh
+                           # RasterFont, the "Sharp" text path: CPU cache + packing. No Vulkan;
+                           #   the GPU half of the bake is GlyphBaker in font_gpu
+  outline_cache.*          # OutlineCache: per-(face, glyph) outline in em, CPU affine transform,
+                           #   advances + GPOS kerning (the base of the "Exact" path; first-party outlines + gpos_kern)
+  gpos_kern.*              # GPOS kern-pair extraction (pure bytes-in/table-out, no
+                           #   FreeType/Vulkan — see tests/gpos_kern_test.cc).
+                           #   Keep it dependency-free: that is what makes it testable.
+  text_font.hh log.hh utf8.hh   # TextFont seam, logging shim, UTF-8 decoding
+  ── font_gpu (STATIC, links font_core + Vulkan) ──
+  gpu_util.*               # shared Vk helpers (find memory type, load shader module)
+  glyph_baker.*            # GlyphBaker: GPU scan conversion into the RasterFont atlas
+cmake/VfeShaders.cmake     # reusable slangc→SPIR-V compile function (vfe_compile_slang)
+shaders_src/               # Slang sources of the text shaders (text_*, glyph_*)
+third_party/
+  freetype/                # submodule — the only vendored copy
+tools/                     # offline host tools (desktop, no Vulkan/windowing)
+  min_text_size/           # min device-pixel size a font renders at (emits header for hosts); measures with FreeType through tests/ft_oracle.hh (host tool, not product)
+  coverage_test/           # CPU-side reference port of tiling.slang/coverage.slang, tested
+                           #   against hand-verified geometry — the engine's only test suite
+\end{verbatim}
+
+Rules of the structure:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Core never includes platform SDK headers.} Platform needs go through \texttt{core/asset\_reader.hh} (\texttt{AssetReader::read}) --- the engine\textquotesingle s only seam; it never creates instances/surfaces/swapchains (hosts pass \texttt{VkDevice}/\texttt{VkPhysicalDevice} in). Hosts implement the seam (the canvas framework\textquotesingle s Android backend does); desktop hosts/tools can use the bundled \texttt{FileByteReader}.
+\item
+  \textbf{Targets (core/CMakeLists.txt):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{font\_core} STATIC --- CPU only, \textbf{no Vulkan} (\texttt{find\_package(Vulkan)} is under \texttt{font\_gpu} only; no font\_core source includes a Vulkan header). Sources: font.cc, curve\_prims.cc, sfnt.cc, glyph\_outline.cc, variation.cc, cff\_outline.cc, gpos\_kern.cc, shaper.cc, glyph\_raster.cc, raster\_font.cc, outline\_cache.cc. Links NOTHING third-party (FreeType left the product in T9; it is the Debug test oracle only). On Android it also links \texttt{android\ log} (log.hh).
+  \item
+    \texttt{font\_gpu} STATIC --- gpu\_util.cc, glyph\_baker.cc. Links \texttt{font\_core} PUBLIC and \texttt{Vulkan::Vulkan} PUBLIC (Android: Vulkan from the NDK sysroot).
+  \item
+    \texttt{font\_exact} STATIC (EXCLUDE\_FROM\_ALL) --- exact\_gpu.cc; links \texttt{font\_core}; with vk\_compute found it also links \texttt{vkc} PRIVATE and defines VKC\_AVAILABLE. \texttt{ctest}: \texttt{vfe\_exact\_vkc\_test} (SKIPPED without device/font), \texttt{vfe\_vkc\_discovery\_test} (the one-copy rules, dummy folders).
+  \item
+    Prototype tool \texttt{exact\_proto} (root build only, \texttt{VFE\_BUILD\_TOOLS}): \texttt{ctest} \texttt{vfe\_exact\_proto\_test} (SKIPPED without a Vulkan device).
+  \item
+    \texttt{vk\_font\_core} alias: \textbf{removed in T16}. Name \texttt{font\_core} and/or \texttt{font\_gpu}.
+  \end{itemize}
+\item
+  Vulkan handles are private to \texttt{GlyphBaker}; hosts talk to the narrow public API. There is a root \texttt{CMakeLists.txt} (T16) for building and testing the engine on its own; apps never use it, they \texttt{add\_subdirectory(\textless{}engine\textgreater{}/core)}.
+\end{itemize}
+
+\subsection{Text paths (author\textquotesingle s decision, 2026-12-19)}\label{text-paths-authors-decision-2026-12-19}
+
+Two explicit paths (MTSDF removed 2026-12-23, down from three):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sharp} --- \texttt{RasterFont} (+ \texttt{GlyphBaker} on the GPU), the live default.
+\item
+  \textbf{Exact} --- outline cache transformed on the CPU and filled with analytic coverage; since the author\textquotesingle s 2026-12-24 rule ("high quality always") it is the DEFAULT of Manito (GPU through vk\_compute; \texttt{-\/-plain-text} opts out), while Sharp stays the canvas default for static live UI. \texttt{OutlineCache} (below) is its base; the canvas routes it (\texttt{Canvas::useExactText}, \texttt{Canvas::textTransformed}) and emits the transformed outlines as its own winding-fill records.
+\end{itemize}
+
+Choosing (rule of thumb, the full version is in the canvas framework\textquotesingle s CLAUDE.md): Sharp for static live text, Exact for rotated/scaled text, offline export and Manito (default there; GPU path), and never render continuously to animate static text. \texttt{TextFont} is the seam: \texttt{hasPendingBakes()}/\texttt{bakePending()} let the Renderer bake a lazy font\textquotesingle s misses at frame begin (\texttt{RasterFont} reports its misses unless \texttt{useGpuBake}, which needs \texttt{GlyphBaker} and stays host-driven).
+
+\subsubsection{\texorpdfstring{Erased in the text cut (code lives in git history, last present at engine commit \texttt{fbbba57})}{Erased in the text cut (code lives in git history, last present at engine commit fbbba57)}}\label{erased-in-the-text-cut-code-lives-in-git-history-last-present-at-engine-commit-fbbba57}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{CurveRasterizer} (\texttt{curve\_rasterizer.*}) and \texttt{MsdfTextRenderer} (\texttt{msdf\_renderer.*}): duplicates of the canvas renderer\textquotesingle s own compute/text pipelines; only the Android demo and the canvas \texttt{wip/} used them.
+\item
+  The hand-drawn stroke glyphs (\texttt{glyphs.cc}: segment tables, \texttt{emitGlyph}, \texttt{emitString}, \texttt{glyphAdvance}, \texttt{stringWidth}, \texttt{emitLineSegment}). \textbf{Kept:} \texttt{emitFilledRect}, now in \texttt{curve\_prims.*}, because \texttt{Canvas::clear/rect} still emits that rounded-box record. \texttt{CurveRasterizer::CURVE\_FLOATS} became \texttt{vfe::kCurveFloats} (\texttt{curve\_record.hh}).
+\item
+  The Android demo (\texttt{platform/android}) was deleted in T16 (git history keeps it).
+\item
+  The per-frame curve text path (\texttt{Font::emitString/emitGlyph/glyphAdvance/stringWidth} and the \texttt{FT\_Outline\_Decompose} record emitters in \texttt{font.cc}), erased in the follow-up cut. \texttt{struct\ Font} is now only a FreeType face holder (\texttt{load}/\texttt{loadFromMemory}/\texttt{destroy}). Exact replaces it (\texttt{OutlineCache}).
+\end{itemize}
+
+\subsubsection{\texorpdfstring{OutlineCache (\texttt{core/outline\_cache.*}, namespace \texttt{vfe})}{OutlineCache (core/outline\_cache.*, namespace vfe)}}\label{outlinecache-coreoutline_cache-namespace-vfe}
+
+Each glyph\textquotesingle s contours (lines, quadratics, cubics) are decomposed ONCE per (face, glyph id) from the first-party outline (\texttt{sfnt::loadOutline}, font units, unhinted) walked with \texttt{vfe::walkOutline} (FT\_Outline\_Decompose semantics) and stored in em units, y up, with the advance. Thread-safe (one mutex), entries never move or evict.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{FaceId\ addFace(const\ uint8\_t*,\ size\_t)}; \texttt{glyphIndex(face,\ cp)}; \texttt{unitsPerEm(face)}
+\item
+  \texttt{const\ GlyphContours*\ get(FaceId,\ uint32\_t\ glyphId)}; \texttt{float\ advance(FaceId,\ uint32\_t\ glyphId)}
+\item
+  \texttt{bool\ transform(FaceId,\ glyphId,\ const\ Affine2\&\ m,\ float\ penX,\ float\ penY,\ std::vector\textless{}CurveSeg\textgreater{}\&\ out)} --- appends closed, absolute-coordinate segments; never calls FreeType on a hit
+\item
+  \texttt{float\ kernEm(FaceId,\ prevCp,\ cp)\ const} --- GPOS pair kerning in em (codepoint-keyed, the same \texttt{gpos\_kern} table the atlas fonts use; parsed once per face on first call). \texttt{get}/\texttt{advance}/\texttt{transform}/\texttt{kernEm} are \texttt{const} (the cache is a mutex-guarded memo), so consumers hold a \texttt{const\ OutlineCache*}.
+\item
+  \texttt{static\ bool\ bounds(const\ std::vector\textless{}CurveSeg\textgreater{}\&,\ x0,\ y0,\ x1,\ y1)}; \texttt{Stats\ stats()} (\texttt{ftLoads}, \texttt{hits}, \texttt{misses})
+\item
+  \texttt{Affine2\ \{a,b,c,d,tx,ty\}}: x\textquotesingle{} = a·x + c·y + tx, y\textquotesingle{} = b·x + d·y + ty; \texttt{Affine2::textMatrix(size,\ radians)} is size px/em with the y flip for a y-down surface.
+  Test: \texttt{core/tests/outline\_cache\_test.cc}.
+\end{itemize}
+
+\subsection{Removed: MSDF/MTSDF atlas pipeline}\label{removed-msdfmtsdf-atlas-pipeline}
+
+\texttt{MsdfFont}, \texttt{msdf.*}, the atlas cache, \texttt{tools/atlas\_gen}, \texttt{tools/msdf\_readability}, the \texttt{msdf\_*} shaders and the \texttt{msdfgen} submodule were removed on 2026-12-23 (author\textquotesingle s decision, message 6/7). Everything is recoverable from the git tag \texttt{mtsdf-final} (\texttt{git\ show\ mtsdf-final:core/msdf.cc}). That code also held a hand-written OpenType \texttt{MATH} table reader (\texttt{tools/atlas\_gen/math\_table.*}); it is not part of the product now and may be re-implemented first party in phase F4 if math layout is needed.
+
+\subsection{Rendering Pipeline (curve path)}\label{rendering-pipeline-curve-path}
+
+The engine no longer emits curve records for text: \texttt{Font::emit*} is erased. The canvas builds the records itself (Exact text from \texttt{OutlineCache}, \texttt{emitFilledRect} from \texttt{curve\_prims}); \texttt{vfe::kCurveFloats} (20 floats each) is the layout. The tiling/coverage/composite compute rasterizer that consumes them is owned by vk\_canvas (\texttt{core/gpu/overlay.*}, \texttt{shaders\_src/}). Its constants (\texttt{MAX\_CURVES}, \texttt{TILE\_SIZE}, \texttt{MAX\_WINDING\_PER\_TILE} and the tiling/coverage \texttt{MAX\_PER\_WIND\_TILE} cap) live there; \texttt{tools/coverage\_test} still proves the cap\textquotesingle s behaviour.
+
+\end{document}

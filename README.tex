@@ -1,0 +1,89 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{quote}
+\mbox{}%
+\section{⚠️ ATENCIÓN --- LEER ANTES DE INTEGRAR ⚠️}\label{warning-atenciuxf3n--leer-antes-de-integrar-warning}
+
+\textbf{Este proyecto NO contiene \texttt{vk\_compute} (la computación con Vulkan) y NUNCA debe contenerlo como submódulo.}
+\texttt{vk\_compute} debe existir \textbf{UNA SOLA VEZ} en tu proyecto, clonado \textbf{aparte}, como carpeta \textbf{hermana}
+(\texttt{framework/vk\_compute/} junto a \texttt{framework/vulkan\_font\_engine/}). El programa principal y este motor usan \textbf{esa misma copia}.
+Dos copias = tipos incompatibles, símbolos duplicados y dos contextos de GPU. Detalle y reglas: \href{docs/00_LEER_PRIMERO_vk_compute.tex}{\texttt{docs/00\_LEER\_PRIMERO\_vk\_compute.tex}}.
+\end{quote}
+
+\begin{quote}
+\textbf{Status (2026-12-23):} the Android demo (\texttt{platform/android/}) was \textbf{deleted} (T16); it drove \texttt{CurveRasterizer}
+and the text renderer, both erased in the text cut, and lives in git history. Use the canvas framework\textquotesingle s \texttt{platform/android}.
+The engine is \texttt{font\_core} (CPU, no Vulkan, nothing third-party) plus \texttt{font\_gpu} (Vulkan). The old \texttt{vk\_font\_core}
+alias is gone: link \texttt{font\_core} and/or \texttt{font\_gpu} by name. Standalone build and tests: see the root \texttt{CMakeLists.txt}.
+\end{quote}
+
+Copyright (C) 2026 nava.
+
+This library is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See the \href{LICENSE}{\texttt{LICENSE}} file for the full text.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
+PURPOSE. See the GNU Affero General Public License for more details.
+
+Note: the FreeType source (submodule \texttt{third\_party/freetype/} of \texttt{test\_VulkanFontEngine}) remains under
+its own FreeType License (FTL) / GPLv2 terms, which are GPLv3-compatible.
+
+\end{document}
