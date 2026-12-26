@@ -22,6 +22,7 @@ These tests need no GPU. Most link only the narrowest set of sources that can an
     \midrule
     \texttt{vfe\_shaders\_spirv\_valid} & \texttt{spirv-val} & Not registered without it & Passed, 0.03 s \\
     \texttt{vfe\_vkc\_discovery\_test} & Expected messages & Never & Passed, 1.54 s \\
+    \texttt{vfe\_min\_text\_size\_tool} & Range 10 to 30 px (measured 18.29 px) & Never & Passed, 10.25 s \\
     \texttt{vfe\_gpos\_kern\_test} & Known kern pairs & No fonts & Passed, 0.07 s \\
     \texttt{vfe\_cell\_key\_test} & Arithmetic & Never & Passed, 0.00 s \\
     \texttt{vfe\_shelf\_packer\_test} & Arithmetic & Never & Passed, 0.00 s \\
@@ -48,6 +49,8 @@ cmake -DSPV_VAL=$(which spirv-val) \
 \end{verbatim}
 
 \textbf{\texttt{vfe\_vkc\_discovery\_test}.} It configures small dummy projects and checks the rules of the single \texttt{vk\_compute}: nothing found falls back to the CPU; nothing found with \texttt{VFE\_REQUIRE\_GPU} fails; a copy inside the engine fails and names the path; two different copies fail and name both; the same copy reached two ways is accepted. Each case checks the exit code and the message text. The oracle is the list of expected messages written in the script. Command: \verb|cmake -DENGINE=$PWD -DWORK=/tmp/w -P cmake/test_vkc_discovery.cmake|. It never skips. Last result: passed in 1.54 s. It uses a stand-in \texttt{vkc} target, so it does not prove that the real \texttt{vk\_compute} builds.
+
+\textbf{\texttt{vfe\_min\_text\_size\_tool}.} It configures and builds the host tool \texttt{tools/min\_text\_size} (FreeType as oracle) in a scratch directory and runs it on the bundled Latin Modern Roman 10 font. It passes when the tool exits with success and reports a minimum readable size between 10 and 30 px. On 2026-12-26 it measured 18.29 px at 512 px per em, with a thinnest stroke of 0.027344 em. The test replaces a check that was done by hand.
 
 \textbf{\texttt{vfe\_gpos\_kern\_test}.} It parses the GPOS kerning of New Computer Modern with \texttt{gpos\_kern.cc} alone. It asserts the classic pairs (A with V is $-0.111$ em, and the same for V with A and A with W), that a missing pair reads 0 instead of borrowing its mirror, that Bold and Italic carry their own tables, that a second parse does not double the table, that truncated and byte-corrupted copies neither crash nor invent pairs, and that a font with no kerning (the icon font) reports none. The oracle is the values known for that font. Command: \verb|build/core/gpos_kern_test $F/newcomputermodern|. It returns 77 when the font cannot be read. Last result: passed in 0.07 s. It checks one family; other fonts with exotic GPOS layouts are not covered here (the shaper test covers more).
 
