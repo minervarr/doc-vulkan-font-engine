@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{VulkanFontEngine: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION vulkan_font_engine -> src_VulkanFontEngine / doc_VulkanFontEngine / test_VulkanFontEngine   (2026-12-25)
+Origen (solo lectura): ~/code/minervarr/vulkan_font_engine (208 entradas versionadas, incl. 1 submodulo). Nada tocado ahi.
+Destino: ~/pkg_t30/split/minervarr/{src,doc,test}_VulkanFontEngine, cada uno git init -b main + 1 commit "initial import" (git_wrapper, autor nava, sin remoto, sin push). Sin copias entre ellos.
+
+1. ARBOL (nivel superior)
+src_VulkanFontEngine  (64 entradas)  .gitignore .gitmodules CMakeLists.txt LICENSE cmake/(2: VfeShaders, VfeVkCompute) core/(42: 41 fuentes/cabeceras + CMakeLists de bibliotecas) shaders_src/(11 .slang) tools/min_text_size/(4: CMakeLists, .cc, build.ps1, ft_oracle.hh) third_party/freetype (submodulo, gitlink 5336c0d)
+doc_VulkanFontEngine  (103 ficheros) 00..07_*.tex (8) 08_linea_de_tiempo/(3: generar.py, csv, tex) baseline/(56) manual/(12, APA, latexmk) proofs/(10) proofs_real/(9) CLAUDE.md README.md SUMMARY.tex tools/cierre.py .gitignore
+test_VulkanFontEngine (42 entradas, sin submodulos) CMakeLists.txt .gitignore assets/(2: fuente LM Roman 10 + README de licencia GUST) cmake/(2: ValidateSpv, test_vkc_discovery) tests/(18) tools/(exact_proto, bake_bench, fidelity, baker_check, r16_check, coverage_test, check_test_catalog.py, lean_check.sh)
+
+2. DECISIONES DE CLASIFICACION
+- src: biblioteca font_core/font_gpu/font_exact (mismos nombres de target), shaders Slang, cmake de shaders y de descubrimiento de vk_compute, LICENSE (AGPLv3, 34523 bytes, EXISTE en el original; copiada tal cual). core/CMakeLists.txt = el original sin la seccion de tests (ni freetype). CMakeLists raiz nuevo = lo que hacia el raiz original para biblioteca + compilar shaders (VFE_BUILD_SHADERS). Los consumidores siguen haciendo add_subdirectory(<motor>/core) sin cambios.
+- test: core/tests -> tests/ (sus #include "../x.hh" pasan a "x.hh"; el CMake pone core de src en el include path), las 5 herramientas con tests/benchmarks, coverage_test (CMake propio), check_test_catalog.py, lean_check.sh, ValidateSpv y test_vkc_discovery, assets (fuente de prueba).
+- CORRECCION (revisor independiente): tools/min_text_size es una herramienta de host que las APPS compilan al configurar (app_shell_generate_min_text_size, ExternalProject_Add SOURCE_DIR ${FONT_ENGINE_DIR}/tools/min_text_size), asi que un src_ no puede depender de test_. Decision del autor: min_text_size vive en src_VulkanFontEngine/tools/min_text_size (misma ruta relativa que antes, su CMake es autonomo: motor = ../.., FreeType = ../../third_party/freetype) junto con UNA copia de ft_oracle.hh; FreeType (gitlink 5336c0d, mismo SHA que el original) es submodulo de src_ y solo lo usan esa herramienta y los tests; nunca se enlaza en font_core/font_gpu. test_ ya no tiene submodulo ni copia: usa ${VFE_SRC_DIR}/third_party/freetype y mete tools/min_text_size de src_ en el include path para ft_oracle.hh.
+- AVISOS de configure en test_: message(WARNING) si falta VFE_TEST_FONTS_DIR (vfe_exact_proto_test, vfe_exact_vkc_test, vfe_fidelity_gate_cff no se registran) o si VFE_TEST_VARFONTS_DIR no contiene InterVariable.ttf (vfe_baker_check, vfe_r16_check, vfe_fidelity_gate_truetype no se registran). Probado sin variables: salen ambos avisos; con las variables: 0 avisos. CMakeLists raiz: registra los mismos 28 tests con los mismos nombres vfe_*, mismo orden de definicion y mismas etiquetas.
+- Variables con defecto hermano: VFE_SRC_DIR (../src_VulkanFontEngine; FATAL_ERROR claro si falta, probado con /nonexistent), VFE_DOC_DIR (../doc_VulkanFontEngine; WARNING al configurar y vfe_catalog_check / vfe_lean_proofs* fallan con mensaje claro, no se saltan), VFE_VKC_DIR (../src_VkCompute, se pasa a cmake/VfeVkCompute.cmake de src).
+- vk_compute: dependencia first-party. VfeVkCompute.cmake: el defecto era <motor>/../vk_compute; ahora <motor>/../src_VkCompute, con respaldo al nombre viejo ../vk_compute si solo existe ese. La regla "una sola copia" tambien prohibe src_VkCompute dentro del motor. En la prueba el sibling resuelto es ~/pkg_t30/split/minervarr/src_VkCompute (copia del piloto, no ~/code/minervarr/src_VkCompute).
+- doc: todo .tex, manual, pruebas Lean (proofs y proofs_real con sus lake), baselines, cronologia (generar.py), cierre.py, README.md (no va en src), SUMMARY.tex, CLAUDE.md. docs/* pasa a la raiz de doc_ (como en el piloto).
+- No llevados: .clangd y compile_commands.json (enlace simbolico a ~/.cache, generados por clangd-ready, rutas absolutas); .gitignore original (cada repo tiene el suyo).
+
+3. CTEST (Debug, Ninja, mismo host y GPUs, VFE_TEST_FONTS_DIR=.../test/Klend-ario/assets/fonts (tiene newcomputermodern), VFE_TEST_VARFONTS_DIR=.../equal-earth-atlas/.../assets/fonts (tiene InterVariable.ttf))
+Baseline (copia scratch _scratch/orig_VulkanFontEngine, con symlink _scratch/vk_compute al vk_compute original): 28/28 Passed (0 skipped, 0 fallos; no hubo intermitentes, 1 pasada).
+Split (cmake -S test_VulkanFontEngine, build en _scratch/build_VFE_split, tras mover min_text_size y FreeType a src_; log split_ctest3.log): 28/28 Passed, mismos 28 nombres, mismos resultados (diff vacio entre las dos listas).
+Tests: vfe_shaders_spirv_valid vfe_vkc_discovery_test vfe_lean_proofs vfe_lean_proofs_real vfe_catalog_check vfe_gpos_kern_test vfe_glyph_raster_test vfe_area_raster_test vfe_area_union_test vfe_wide_math_test vfe_raster_font_test vfe_cell_key_test vfe_shelf_packer_test vfe_outline_cache_test vfe_sfnt_test vfe_outline_compare_test vfe_outline_synth_test vfe_fuzz_test vfe_face_compare_test vfe_var_compare_test vfe_shaper_test vfe_exact_proto_test vfe_exact_vkc_test vfe_fidelity_selftest vfe_fidelity_gate_cff vfe_fidelity_gate_truetype vfe_baker_check vfe_r16_check.
+Historia del split: la 1a pasada fallo SOLO vfe_vkc_discovery_test (el test copiaba tools/ del motor, que ya no esta en src); corregido en test_ (y anadido un caso nuevo: src_VkCompute dentro del motor -> FATAL, 6 casos PASS). La pasada final (tras el ultimo cambio) esta limpia: 28/28. Logs: _scratch/orig_ctest1.log, split_ctest_run1_discovery_fail.log, split_ctest2.log.
+Notas de entorno: las lean proofs corrieron sobre una copia de doc_ (_scratch/doc_run_VFE, identica salvo .lake) con el .lake ya construido del original, porque proofs_real exige Mathlib (descarga/compilacion enorme); en un clon limpio sin .lake, vfe_lean_proofs_real necesitara red/Mathlib o saldra FAIL/larga (en el original pasa igual solo si .lake ya existe). doc_ no tiene .lake (ignorado).
+Extras: min_text_size construido tal como lo hace una app (cmake -S src_VulkanFontEngine/tools/min_text_size, sin argumentos extra) sobre ~/code/minervarr/Klend-ario/assets/fonts/ui/ui.otf: 'Minimum readable size (0.5px criterion): 16.00px' (igual que antes). src_ compila solo (cmake -S src_VulkanFontEngine: libfont_core.a, libfont_gpu.a, 11 .spv); coverage_test (ALL PASS) y min_text_size compilan desde test_.
+
+4. LATEX (copias privadas, latexmk lualatex+biber en manual): original rc=0, split rc=0, ambos build/main.pdf; 102 lineas "Warning" en ambos, identicas por tipo (27 hyperref "Suppressing empty link", referencias indefinidas de pasadas intermedias, mathml, etc.). Una primera version de mi nota en cap. 04 con \paragraph metia un aviso nuevo (heading level skipped); lo cambie a \textbf y quedo igual. 
+
+6. DECISIONES QUE DEBE CONFIRMAR EL AUTOR
+ a) (decidido por el autor) FreeType como submodulo de src_ (gitlink 5336c0d, url upstream, .gitmodules como el original), solo para min_text_size y los tests.
+ b) assets/fonts/latinmodern (fuente de prueba + README con licencia GUST) en test_ (dato de prueba; sus tests la usan por defecto "assets/fonts").
+ c) README.md en doc_ (src sin README, como el piloto). Su aviso "NO contiene vk_compute" y su capturas siguen en doc_.
+ d) Respaldo del defecto de VFE_VKC_DIR al nombre viejo ../vk_compute (para no romper consumidores): quitarlo si se quiere solo src_VkCompute.
+ e) Los tests meta (vfe_catalog_check, vfe_lean_proofs, vfe_lean_proofs_real) dependen de doc_: fallan (no se saltan) si falta. Confirmar si prefiere SKIP.
+ f) CLAUDE.md va en doc_, con cabecera de equivalencias; su cuerpo conserva las rutas viejas (historico) y habria que reescribirlo. Los 8 .tex y capitulos del manual tambien nombran rutas viejas (docs/, core/tests/, tools/): solo toque cap. 04 (nota de layout y comando de build) y cierre.py.
+ g) tools/cierre.py: se queda en doc_ (tools/cierre.py) con rutas sin 'docs/'; el aviso de "codigo modificado" ahora mira git status de los repos hermanos src_ y test_ (git de solo lectura).
+ h) lean_check.sh y check_test_catalog.py estan en test_ (son tests) y leen doc_ por ruta; el nombre "proofs_real" ahora es la ruta absoluta que pasa CMake.
+ i) LICENSE solo en src (sin copia en doc/test). Los ficheros tienen etiqueta SPDX en test; doc no tiene.
+ j) Los comentarios de codigo y varios mensajes siguen nombrando docs/..., tests/... (no cambiados, fuera de alcance).
+ k) Sin clasificar: nada. Los 207 ficheros + 1 submodulo del original quedaron cada uno en exactamente un repo (menos .clangd, compile_commands.json, .gitignore) mas 3 .gitignore y 2 CMakeLists nuevos.
+
+7. QUE HABRIA QUE CAMBIAR EN EL ORIGINAL TRAS LA DIVISION
+ - Retirar de vulkan_font_engine docs/, proofs*/, tests (core/tests), tools/, assets/, third_party/freetype y .gitmodules, y reducir core/CMakeLists.txt + CMakeLists raiz a la biblioteca (o sustituir el repo por src_VulkanFontEngine / renombrar); borrar el submodulo msdfgen huerfano de .git/modules si aun interesa.
+ - Consumidores (Vk_Canvas_Lb_LAW dev tree, Manito, Klend-ario, Matrix_Player, musicAudioCreator...): actualizar el submodulo/ruta al motor (src_VulkanFontEngine) y sus -DVFE_VKC_DIR (default ../src_VkCompute). El arbol "dev" del canvas que registraba los vfe_* con VFE_TEST_FONTS_DIR ahora debe usar test_VulkanFontEngine.
+ - README/CLAUDE.md/manual/docs 00_LEER_PRIMERO: rutas, "framework/vk_compute" -> src_VkCompute, y las instrucciones de cierre (cierre.py, generar.py) desde doc_.
+ - clangd-ready ensure en cada repo nuevo.
+ - Mensajes de error de cmake/VfeVkCompute.cmake referencian doc_VulkanFontEngine/00_LEER_PRIMERO_vk_compute.tex.
+
+8. COMPROBACION CON Vk_Canvas_Lb_LAW (app_shell_generate_min_text_size)
+El AppShellMinTextSize.cmake ORIGINAL (Vk_Canvas_Lb_LAW/app_shell/cmake) usa SOURCE_DIR ${FONT_ENGINE_DIR}/tools/min_text_size sin argumentos extra, y FONT_ENGINE_DIR (cmake/VceFontEngine.cmake) tiene por defecto ../src_VulkanFontEngine: con esta correccion funciona SIN cambios de ruta.
+PERO la copia del reparto ~/pkg_t30/split/minervarr/src_VkCanvasLbLaw/app_shell/cmake/AppShellMinTextSize.cmake fue adaptada a test_VulkanFontEngine (variable FONT_ENGINE_TEST_DIR, SOURCE_DIR ${FONT_ENGINE_TEST_DIR}/tools/min_text_size, -DVFE_SRC_DIR=...) y ahora ROMPE (esa carpeta ya no existe en test_). Hay que revertirla al original: quitar el bloque FONT_ENGINE_TEST_DIR (set + if/FATAL_ERROR), poner SOURCE_DIR ${FONT_ENGINE_DIR}/tools/min_text_size, quitar -DVFE_SRC_DIR=${FONT_ENGINE_DIR} de CMAKE_ARGS y restaurar el comentario ("by vulkan_font_engine's min_text_size tool"). No lo toque (no es mi repo). Tambien revisar docs de ese repo que nombren test_VulkanFontEngine/tools/min_text_size.
+
+\end{Verbatim}
+\end{document}
