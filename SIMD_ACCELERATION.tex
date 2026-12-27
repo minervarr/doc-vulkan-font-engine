@@ -76,3 +76,12 @@ width & 16 & 32 & 64 & 128 & 256 & 600 \\
 On the small cores of the same phone (Cortex-A55, 1.7 GHz) the ratios are lower: 8-bit 1.41 to 1.88, 16-bit only 1.09 to 1.26, i.e. the NEON 16-bit resolve does \emph{not} reach 1.5 there (it is still never slower than scalar). The other engines on the A55: ArchiveEngine SHA-256/SHA-1 13.5$\times$, base64 1.8 to 4.6$\times$, hex 3 to 7.7$\times$, \texttt{md5\_many} 3.3$\times$; AudioEngine (before removing pack32 and bit reversal, which were 1.02 and 1.16 there) pack24 2.6, requantize 2.8, dither 2.6, DSD native 2.4, DoP 2.3 to 2.6, decimation 1.9.
 
 \end{document}
+
+\section{Revisi\'on del motor (2026-12-27): detecci\'on de solapes una vez por glifo}
+La uni\'on de contornos solapados (\verb|areaUnionEdges|) se ejecutaba en cada una de las 8 fases subp\'ixel,
+aunque la fase solo traslada el contorno y no cambia si hay solape. Ahora \verb|outlinePhases| decide en la
+primera fase y las dem\'as saltan la detecci\'on cuando no hay solape. Resultado: los 138 hashes de bake
+(todas las fuentes, 12/24/48/120 px) son id\'enticos; emisi\'on en NewCM10: 12 px 66.3 $\to$ 54.5 \textmu s,
+24 px 92.2 $\to$ 79.3, 48 px 131.3 $\to$ 113.3, 120 px 206.7 $\to$ 179.8 por glifo (8 fases).
+Los glifos con solape (14 de 319 en NewCM10) cuestan 60--140 \textmu s cada uno en la uni\'on: orden de
+\verb|ys|, detecci\'on exacta, bucle de franjas y preparaci\'on, a partes similares; es el siguiente candidato.
