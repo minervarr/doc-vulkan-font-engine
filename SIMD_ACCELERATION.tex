@@ -46,7 +46,7 @@ width & bits & scalar & AVX2 & AVX-512 & AVX2 gain & AVX-512 gain\\
 \bottomrule
 \end{tabular}
 
-End to end, the 120~px bake went from 228.2 to 206.8 microseconds per code point (the resolve is 16\% of it), the 12~px bake is unchanged within noise (resolve is 1.4\%). The hash of every byte the bake produces (\code{bake\_bench}) is unchanged: \code{bcca2a2732b9ff0f}. NEON is verified for correctness only, under \code{qemu-aarch64}; its speed was not measured.
+End to end, the 120~px bake went from 228.2 to 206.8 microseconds per code point (the resolve is 16\% of it), the 12~px bake is unchanged within noise (resolve is 1.4\%). The hash of every byte the bake produces (\code{bake\_bench}) is unchanged: \code{bcca2a2732b9ff0f}. NEON was verified under \code{qemu-aarch64} and then measured on a real Cortex-A75 (last section).
 
 \section{What was deliberately not accelerated}
 \begin{itemize}
@@ -57,4 +57,20 @@ End to end, the 120~px bake went from 228.2 to 206.8 microseconds per code point
 
 \section{Tests}
 \code{vfe\_area\_simd\_test}: every ISA against the scalar reference for widths 1--200, six delta distributions, guard bytes, and whole cells; passes on AVX2, AVX-512 and (qemu) NEON, ASan/UBSan clean. The full suite passes (28 of 29, one skipped: no variable fonts on this host, as before). A first version of the test generated sums beyond the precondition and the AVX-512 path disagreed with the overflowing scalar one; the test now enforces the precondition on its data.
+
+\section{Measured on a real ARM core (Cortex-A75, Motorola moto g06, Android 15, NDK 30)}
+\texttt{area\_simd\_test} passes on the phone (14400 rows identical on scalar and NEON) and \texttt{area\_simd\_bench} was run pinned to a Cortex-A75 core.
+The first measurement showed the 16-bit resolve slower than scalar (0.58 to 0.99): the 64-bit product of the coverage and the carry chain through the prefix sum.
+Two changes, both exact, fixed it: the 16-bit coverage uses the identity $(v\cdot 65535 + 2^{15}) \gg 16 = v + ((2^{15} - v) \gg 16)$, which needs no 64-bit product
+(checked for 0 mismatches over $4\cdot10^5$ values including $2^{23}$ and $2^{31}-1$), and the carry is added after the independent prefix sums so that the only
+loop-carried dependency is one vector add; the 16-bit resolve also takes the no-delta shortcut of the 8-bit one. Ratio NEON / scalar after tuning:
+\begin{center}\begin{tabular}{lrrrrrr}
+\toprule
+width & 16 & 32 & 64 & 128 & 256 & 600 \\
+\midrule
+8-bit & 1.66 & 1.85 & 1.52 & 1.75 & 2.22 & 2.12 \\
+16-bit & 1.76 & 1.94 & 1.93 & 1.84 & 1.83 & 1.84 \\
+\bottomrule
+\end{tabular}\end{center}
+
 \end{document}
