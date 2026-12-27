@@ -73,4 +73,6 @@ width & 16 & 32 & 64 & 128 & 256 & 600 \\
 \bottomrule
 \end{tabular}\end{center}
 
+On the small cores of the same phone (Cortex-A55, 1.7 GHz) the ratios are lower: 8-bit 1.41 to 1.88, 16-bit only 1.09 to 1.26, i.e. the NEON 16-bit resolve does \emph{not} reach 1.5 there (it is still never slower than scalar). The other engines on the A55: ArchiveEngine SHA-256/SHA-1 13.5$\times$, base64 1.8 to 4.6$\times$, hex 3 to 7.7$\times$, \texttt{md5\_many} 3.3$\times$; AudioEngine (before removing pack32 and bit reversal, which were 1.02 and 1.16 there) pack24 2.6, requantize 2.8, dither 2.6, DSD native 2.4, DoP 2.3 to 2.6, decimation 1.9.
+
 \end{document}
