@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\title{VulkanFontEngine: hand-written x86-64 assembly against intrinsics}
+\date{2026-12-27}
+\begin{document}
+\maketitle
+\section{Method}
+The four x86-64 row-resolve kernels of \texttt{src\_VulkanFontEngine/area\_simd.hh} (8-bit and 16-bit coverage, AVX2 and AVX-512)
+have a GAS twin in \texttt{test\_VulkanFontEngine/asm/area\_x86.S}: the same log-step prefix sum inside a register with the carry between
+registers, the same $|s|\cdot255$ / $|s|\cdot65535$ (64-bit products) rounding, the all-zero-delta shortcut, and a scalar tail. Built
+only with \texttt{-DVFE\_ASM\_EXPERIMENT=ON} (Debug configuration, like every test of this repo); no \texttt{.S} in any \texttt{src\_} repo and
+\texttt{src\_VulkanFontEngine} is untouched.
+
+\textbf{Correctness} (\texttt{asm\_area\_test}): for every width 0--200, six delta distributions (zero, sparse, dense, exact full-coverage
+steps, clamping, negative winding) and four random rows each, the assembly's output equals the intrinsic kernel and the scalar
+reference \texttt{areaResolveRow} / \texttt{areaResolveRow16}, and the guard elements after the row are intact. Five one-constant
+mutations of the \texttt{.S} were all detected (1102 to 6546 failures).
+
+\textbf{Speed} (\texttt{asm\_area\_bench}, \texttt{-O3}, i7-11800H): ns per pixel on accumulators of glyph-like rings, median of 11 repetitions of at least 40 ms.
+Ratio = intrinsics / assembly (above 1 means assembly is faster).
+
+\section{Results}
+\begin{tabular}{lrrrrrr}
+\toprule
+kernel & \multicolumn{6}{c}{ratio at width} \\
+ & 16 & 32 & 64 & 128 & 256 & 600 \\
+\midrule
+AVX2 8-bit & 1.06 & 0.99 & 0.96 & 0.94 & 0.96 & 0.96 \\
+AVX2 16-bit & 0.98 & 1.05 & 1.02 & 1.03 & 0.99 & 1.01 \\
+AVX-512 8-bit & 1.07 & 1.01 & 0.96 & 0.97 & 0.96 & 0.96 \\
+AVX-512 16-bit & 1.00 & 0.99 & 1.00 & 1.00 & 0.95 & 1.02 \\
+\bottomrule
+\end{tabular}
+
+Absolute values (ns/pixel, intrinsics): AVX2 8-bit 0.20 $\to$ 0.10 from width 16 to 600; AVX2 16-bit 0.34 $\to$ 0.27; AVX-512 8-bit 0.17 $\to$ 0.10; AVX-512 16-bit 0.25 $\to$ 0.22.
+
+\section{Conclusion per kernel}
+None of the four kernels reaches 1.10$\times$: all ratios lie between 0.94 and 1.07, which is run-to-run noise around parity. The row resolve is a
+short dependency chain of simple integer instructions that the compiler already emits in the same order. Decision: the intrinsic
+code stays; no assembly goes to \texttt{src\_}.
+\end{document}
