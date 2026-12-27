@@ -116,7 +116,7 @@ SPLIT LAYOUT (2026-12-25). vulkan\_font\_engine is now THREE sibling repositorie
 \texttt{test\_VulkanFontEngine} (tests, tools/benchmarks, test fonts, the top-level CMakeLists that builds and registers every test),
 \texttt{doc\_VulkanFontEngine} (this one: .tex docs, manual, Lean proofs, baselines, timeline, README, SUMMARY.tex, this CLAUDE.md).
 Build and test: \texttt{cmake\ -S\ test\_VulkanFontEngine\ -B\ build\ -DVFE\_TEST\_FONTS\_DIR=/path/to/fonts\ {[}-DVFE\_TEST\_VARFONTS\_DIR=/dir1:/dir2{]}\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}.
-Variables (sibling defaults): \texttt{VFE\_SRC\_DIR}, \texttt{VFE\_DOC\_DIR}, \texttt{VFE\_VKC\_DIR} (the sibling \texttt{src\_VkCompute}; vk\_compute is NOT inside any of the three).
+Variables (sibling defaults): \texttt{VFE\_SRC\_DIR}, \texttt{VFE\_DOC\_DIR}, \texttt{VFE\_VKC\_DIR} (the sibling \texttt{src\_VulkanCompute}; vk\_compute is NOT inside any of the three).
 OLD path -\textgreater{} NEW location (the text below still uses the OLD paths, historical):
 
 {\def\LTcaptype{none} % do not increment counter

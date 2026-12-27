@@ -222,7 +222,7 @@ El autor pidi\'o no recibir preguntas (mensaje 68); se decidi\'o lo m\'as seguro
   \item \textbf{Un motor nunca dentro de otro.} \texttt{Clipforge} usa \texttt{audio\_recorder} como hermano (variable con valor por defecto \texttt{../src\_AudioRecorder}), porque \texttt{src\_AudioRecorder} ya lleva el motor de audio como subm\'odulo.
   \item \textbf{Secretos.} \texttt{bruno.jks} y las contrase\~nas de firma en claro no entran; los \texttt{build.gradle} leen \texttt{keystore.properties} (ignorado). El binario \texttt{git\_wrapper} no entra en ning\'un repositorio.
   \item \textbf{Windows fuera de alcance:} lo que exist\'ia se reparte tal cual. La carpeta \texttt{tools/ncnn/ncnn-20240410-windows-vs2022} de \texttt{CameraWithoutBlood} (390 archivos sin referencias) se quit\'o de \texttt{src\_}.
-  \item \textbf{Repositorio obsoleto \texttt{app\_shell}} no se divide: lo reemplaza \texttt{src\_VkCanvasLbLaw/app\_shell}.
+  \item \textbf{Repositorio obsoleto \texttt{app\_shell}} no se divide: lo reemplaza \texttt{src\_VulkanCanvas/app\_shell}.
   \item \textbf{Permisos.} Se cambi\'o \texttt{settings.json} (modo \texttt{bypassPermissions}, lista de permitidos, \texttt{AskUserQuestion} denegado, gancho \texttt{PermissionRequest}) a petici\'on del autor; el di\'alogo del tel\'efono ven\'ia de un \texttt{rm -rf *} de un revisor, y se a\~nadi\'o una regla de borrado a las plantillas.
 \end{itemize}
 
@@ -236,7 +236,7 @@ El autor fij\'o la meta de dejarlo todo listo sin m\'as preguntas; se aplic\'o e
 \begin{itemize}
   \item \textbf{Hecho:} \texttt{regen\_atlas} fuera de \texttt{src\_CameraWithoutBlood}; \texttt{xboom} de \texttt{MatrixPlayer} apunta a \texttt{src\_ReapjLgSpeaker}; \texttt{KawusapiCC} y \texttt{PeHolidayCalc} divididos en tres repositorios y publicados; \texttt{Streamer}, \texttt{KlendArio} y \texttt{CameraPhoneDesktop} repuntados; barrido de \texttt{.gitmodules} (\texttt{tools/barrido\_submodulos.py}) sin dependencias de repositorios antiguos salvo \texttt{fonts}.
   \item \textbf{Hecho:} 26 repositorios antiguos pasados a privado con \texttt{repos\_tool} (los 3 con secretos primero); 117 repositorios nuevos, todos privados.
-  \item \textbf{Hecho:} el test nativo de \texttt{CameraWithoutBlood} se salta (77) sin \texttt{libonnxruntime.so}; \texttt{nava\_decoder\_test} arreglado; \texttt{canvas\_scene\_hash} pasa 38/38 porque \texttt{test\_VkCanvasLbLaw} ahora lleva la fuente NewCM10 del golden (sin regenerar el golden).
+  \item \textbf{Hecho:} el test nativo de \texttt{CameraWithoutBlood} se salta (77) sin \texttt{libonnxruntime.so}; \texttt{nava\_decoder\_test} arreglado; \texttt{canvas\_scene\_hash} pasa 38/38 porque \texttt{test\_VulkanCanvas} ahora lleva la fuente NewCM10 del golden (sin regenerar el golden).
   \item \textbf{Decidido por defecto y declarado:} licencias no inventadas; material decompilado y MAC del altavoz sin cambios; \texttt{fonts} se queda; el primer commit de \texttt{src\_KlendArio} (publicado por error con 271 ficheros y un fichero \texttt{yupi.sexo}) se corrigi\'o con un segundo commit, pero el historial lo conserva porque no se usa \texttt{--force}.
   \item \textbf{No hecho:} CI real de los repositorios nuevos, \texttt{makepkg} de los PKGBUILD, \texttt{dsd}/\texttt{reference\_pcm} de \texttt{MusicAudioCreator} (48 min), build Android completo, lo de la secci\'on 9 (del autor).
 \end{itemize}
