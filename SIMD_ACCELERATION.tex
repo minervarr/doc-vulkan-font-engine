@@ -1,0 +1,60 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{VulkanFontEngine: SIMD acceleration}
+\date{2026-12-27}
+\begin{document}
+\maketitle
+
+\section{Rule}
+An accelerated path is kept only if it is byte-identical to the scalar one and at least 1.5 times faster in its benchmark. It is chosen at run time; scalar is always the fallback. No global \code{-mavx2}: every kernel has its own \code{target} attribute.
+
+\section{Where the CPU bake spends its time}
+\code{bake\_bench} (\code{BAKE\_SPLIT=1}), per code point, 8 phases, one thread (microseconds):
+\begin{tabular}{rrrrr}
+\toprule
+px & zero-fill & accumulate & resolve & whole raster\\
+\midrule
+12 & 0.15 & 19.7 & 0.74 & 20.7\\
+24 & 0.18 & 28.3 & 2.22 & 32.1\\
+48 & 0.30 & 42.0 & 7.94 & 56.5\\
+120 & 0.84 & 75.2 & 36.2 & 151.5\\
+\bottomrule
+\end{tabular}
+
+The rest of the bake is outline loading and flattening (\code{emit}), which is branchy parsing and curve subdivision.
+
+\section{What was accelerated: the row resolve}
+\code{areaResolveRow} and \code{areaResolveRow16} turn the signed-area accumulator into coverage: a running sum along the row, then $|s|$ scaled to 0..255 (0..65535) with rounding and a clamp. The running sum is a prefix sum, so it is computed in registers: log-step shifts inside a register and the carry between registers (AVX2: 8 lanes, AVX-512: 16 lanes with \code{valignd}, NEON: 4 lanes). The all-zero-delta shortcut of the scalar code is kept. The result is integer arithmetic, so it is exactly equal; the 16-bit version needs a 64-bit product, done with \code{vpmuludq} / \code{vmull\_u32}.
+
+Precondition, shared with the scalar code (which overflows with undefined behaviour beyond it): $|$running sum$| < 2^{23}$, i.e. 128 pixels of full coverage.
+
+\section{Results (i7-11800H, GCC, \code{area\_simd\_bench}, ns per pixel)}
+\begin{tabular}{rrrrrrr}
+\toprule
+width & bits & scalar & AVX2 & AVX-512 & AVX2 gain & AVX-512 gain\\
+\midrule
+16 & 8 & 0.371 & 0.189 & 0.190 & 1.96 & 1.96\\
+64 & 8 & 0.759 & 0.181 & 0.145 & 4.19 & 5.24\\
+128 & 8 & 0.468 & 0.127 & 0.117 & 3.69 & 4.01\\
+600 & 8 & 0.162 & 0.096 & 0.102 & 1.69 & 1.58\\
+16 & 16 & 1.119 & 0.298 & 0.237 & 3.75 & 4.73\\
+64 & 16 & 1.200 & 0.273 & 0.203 & 4.40 & 5.91\\
+128 & 16 & 1.169 & 0.266 & 0.199 & 4.39 & 5.86\\
+600 & 16 & 1.133 & 0.269 & 0.215 & 4.21 & 5.27\\
+\bottomrule
+\end{tabular}
+
+End to end, the 120~px bake went from 228.2 to 206.8 microseconds per code point (the resolve is 16\% of it), the 12~px bake is unchanged within noise (resolve is 1.4\%). The hash of every byte the bake produces (\code{bake\_bench}) is unchanged: \code{bcca2a2732b9ff0f}. NEON is verified for correctness only, under \code{qemu-aarch64}; its speed was not measured.
+
+\section{What was deliberately not accelerated}
+\begin{itemize}
+\item \textbf{Edge accumulation} (the largest cost, 50--75\% of the raster): a scatter of data-dependent integer adds, and per edge a chain of float operations (\code{x += dxdy*dy}) whose order defines the result. Vectorising across rows would change the rounding, so it could not be byte-identical.
+\item Outline loading, flattening and overlap union: branchy, pointer-heavy, no loop to vectorise.
+\item GPU paths (Vulkan compute): already data parallel on the device.
+\end{itemize}
+
+\section{Tests}
+\code{vfe\_area\_simd\_test}: every ISA against the scalar reference for widths 1--200, six delta distributions, guard bytes, and whole cells; passes on AVX2, AVX-512 and (qemu) NEON, ASan/UBSan clean. The full suite passes (28 of 29, one skipped: no variable fonts on this host, as before). A first version of the test generated sums beyond the precondition and the AVX-512 path disagreed with the overflowing scalar one; the test now enforces the precondition on its data.
+\end{document}
