@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\title{Tamaño mínimo reproducible de una fuente}
+\author{\texttt{vulkan\_font\_engine}}
+\date{2026-12-28 (definición del autor)}
+\begin{document}\maketitle
+
+\section{Qué es el número}
+Es el tamaño mínimo, en píxeles por em, que la \textbf{pantalla} necesita para reproducir cada detalle de una fuente.
+No es un tamaño mínimo de lectura: lo que cada persona alcanza a ver es subjetivo y este número no lo mide.
+Por eso el nombre actual (\texttt{kMinReadableTextSizePx}, ``legible'') es incorrecto y debe cambiarse.
+
+\section{Qué se quiere}
+Una caja negra: entra una fuente, sale un número, y el número debe ser preciso. El objetivo general es representar
+las letras con la mayor fidelidad posible.
+
+\section{Qué hace hoy la herramienta (\texttt{tools/min\_text\_size})}
+\begin{itemize}
+  \item Dibuja cada glifo a 512 px por em y mide en píxeles enteros las tiras de píxeles cubiertos (más del 50\,\%),
+        en filas y en columnas.
+  \item Toma el percentil 10 de esas tiras como ``trazo fino'': \textbf{descarta el 10\,\% más fino}, así que hoy
+        \textbf{no} cumple ``cada detalle''.
+  \item Pide que ese trazo mida medio píxel: tamaño $= 0{,}5 / (\text{trazo} / \text{em})$.
+  \item Solo mira la tinta; no mide los huecos (contraformas, separaciones), que también son detalles.
+  \item La medida cambia con la resolución hasta 2048 px por em y coincide entre 2048 y 4096
+        (HaranoAjiGothic-Regular 7,76 a 7,82; UnDinaruLight 9,48 a 9,31; NewCM10-Regular 18,29 a 18,62).
+\end{itemize}
+
+\section{Pendiente de decidir}
+Qué cuenta como detalle. Tomado al pie de la letra, una punta afilada tiene grosor cero y el tamaño saldría
+infinito; hace falta una regla geométrica (trazos y huecos que persisten a lo largo de una longitud, no las puntas)
+y un umbral en píxeles. Lo preciso es medirlo sobre las curvas de la fuente, no contando píxeles.
+\end{document}
