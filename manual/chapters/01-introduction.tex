@@ -1,6 +1,9 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Introduction}
 
+\textbf{Changed on 2026-12-28.} The engine needs no external project: it no longer uses \texttt{vk\_compute}. The GPU half of \texttt{font\_exact} is plain Vulkan (\texttt{exact\_vulkan.hh/.cc}); the program passes its handles as \texttt{vfe::exact::VulkanHost}. \texttt{tools/min\_text\_size} is in \texttt{src\_VulkanFontEngine} and measures with the engine's own rasterizer. \texttt{VfeVkCompute.cmake}, \texttt{VFE\_WITH\_VKC}, \texttt{VFE\_VKC\_DIR} and \texttt{VFE\_REQUIRE\_GPU} no longer exist.
+
+
 \section{What the Engine Is}
 \texttt{vulkan\_font\_engine} is a text and font engine written for the author's C++ graphical interfaces. It reads OpenType and TrueType files \parencite{microsoftopentype}, builds the glyph outlines, lays text out, and turns outlines into coverage values (the fraction of each pixel that a glyph covers). Coverage is produced on the CPU or, through the compute layer \texttt{vk\_compute}, on the graphics processing unit (GPU) with Vulkan \parencite{khronosvulkan}.
 

@@ -1,6 +1,9 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Public Interface}
 
+\textbf{Changed on 2026-12-28.} The engine needs no external project: it no longer uses \texttt{vk\_compute}. The GPU half of \texttt{font\_exact} is plain Vulkan (\texttt{exact\_vulkan.hh/.cc}); the program passes its handles as \texttt{vfe::exact::VulkanHost}. \texttt{tools/min\_text\_size} is in \texttt{src\_VulkanFontEngine} and measures with the engine's own rasterizer. \texttt{VfeVkCompute.cmake}, \texttt{VFE\_WITH\_VKC}, \texttt{VFE\_VKC\_DIR} and \texttt{VFE\_REQUIRE\_GPU} no longer exist.
+
+
 This chapter describes the classes that a host program uses, one section for each. Each section gives the purpose of the class, the signatures of its key methods as they appear in the header, the preconditions, the thread-safety rules, the way errors are reported, and one short usage example. The signatures are copied from the headers in \texttt{core/}; where a line is too long for the page it is wrapped, which does not change its meaning.
 
 \section{Conventions}
@@ -210,7 +213,7 @@ float nextPen = 100.0f + 48.0f * (cache.advance(f, gid) +
 \texttt{vfe::exact::Rasterizer} (\texttt{exact\_gpu.hh}, target \texttt{font\_exact}) computes exact coverage for cells under any affine matrix. A \texttt{Cell} holds a pointer to the glyph's curves (\texttt{std::vector<exact::Seg>}, normally from \texttt{RasterFace::exactCurves}), a matrix \texttt{Xf} that maps those units to cell-local pixels with y down, the cell size, an optional id from \texttt{registerGlyphs}, and the \texttt{overlaps} flag. The matrix must therefore include the factor of 1/128 that belongs to the units of \texttt{exactCurves}, the pixel size divided by the units per em, and the y flip.
 
 \begin{verbatim}
-bool initGpu(vkc::Device* device, AssetReader& assets,
+bool initGpu(const VulkanHost& host, AssetReader& assets,
              std::string* why = nullptr);
 Backend backend() const;              // Backend::Cpu or Backend::Gpu
 bool deviceOutputAvailable() const;

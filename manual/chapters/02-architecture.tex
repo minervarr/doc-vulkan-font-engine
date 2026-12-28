@@ -1,6 +1,9 @@
 % SPDX-License-Identifier: AGPL-3.0-or-later
 \chapter{Architecture}
 
+\textbf{Changed on 2026-12-28.} The engine needs no external project: it no longer uses \texttt{vk\_compute}. The GPU half of \texttt{font\_exact} is plain Vulkan (\texttt{exact\_vulkan.hh/.cc}); the program passes its handles as \texttt{vfe::exact::VulkanHost}. \texttt{tools/min\_text\_size} is in \texttt{src\_VulkanFontEngine} and measures with the engine's own rasterizer. \texttt{VfeVkCompute.cmake}, \texttt{VFE\_WITH\_VKC}, \texttt{VFE\_VKC\_DIR} and \texttt{VFE\_REQUIRE\_GPU} no longer exist.
+
+
 This chapter describes how the engine is built and why it is built that way. It names the three build targets and what each one links, follows a glyph from the bytes of a font file to the pixels of a coverage image, explains the two text paths that the engine offers, and records the rules that every part of the code must obey: one platform seam, one copy of the \texttt{vk\_compute} library, and no third-party code in the product. The last section lists the current default values with the source file that defines each one. Every statement refers to the code as it stands in this repository; the public classes themselves are described one by one in the next chapter.
 
 \section{Purpose and Layering}

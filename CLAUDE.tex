@@ -105,6 +105,8 @@
 \date{}
 
 \begin{document}
+\textbf{Cambio del 2026-12-28 (decisión del autor).} El motor \textbf{no necesita ningún proyecto externo}: ya no usa \texttt{vk\_compute}. La mitad GPU de \texttt{font\_exact} es Vulkan directo (\texttt{exact\_vulkan.hh/.cc}) y el programa entrega sus manejadores en \texttt{vfe::exact::VulkanHost}. \texttt{tools/min\_text\_size} vive en \texttt{src\_VulkanFontEngine} y mide con el rasterizador propio (sin FreeType). Ya no existen \texttt{cmake/VfeVkCompute.cmake}, \texttt{VFE\_WITH\_VKC} ni \texttt{VFE\_VKC\_DIR}. Esto anula cualquier texto anterior de este archivo que diga lo contrario.
+
 
 \section{CLAUDE.md}\label{claudemd}
 
@@ -152,10 +154,7 @@ The \texttt{vfe\_catalog\_check} test reads \texttt{manual/chapters/05-test-cata
 \mbox{}%
 \section{⚠️ ATENCIÓN --- LEER ANTES DE INTEGRAR ⚠️}\label{warning-atenciuxf3n--leer-antes-de-integrar-warning}
 
-\textbf{Este proyecto NO contiene \texttt{vk\_compute} (la computación con Vulkan) y NUNCA debe contenerlo como submódulo.}
-\texttt{vk\_compute} debe existir \textbf{UNA SOLA VEZ} en tu proyecto, clonado \textbf{aparte}, como carpeta \textbf{hermana}
-(\texttt{framework/vk\_compute/} junto a \texttt{framework/vulkan\_font\_engine/}). El programa principal y este motor usan \textbf{esa misma copia}.
-Dos copias = tipos incompatibles, símbolos duplicados y dos contextos de GPU. Detalle y reglas: \href{docs/00_LEER_PRIMERO_vk_compute.tex}{\texttt{docs/00\_LEER\_PRIMERO\_vk\_compute.tex}}.
+\textbf{Cambio del 2026-12-28 (decisión del autor).} El motor \textbf{no necesita ningún proyecto externo}: ya no usa \texttt{vk\_compute}. La mitad GPU de \texttt{font\_exact} es Vulkan directo (\texttt{exact\_vulkan.hh/.cc}) y el programa entrega sus manejadores en \texttt{vfe::exact::VulkanHost}. \texttt{tools/min\_text\_size} vive en \texttt{src\_VulkanFontEngine} y mide con el rasterizador propio (sin FreeType). Ya no existen \texttt{cmake/VfeVkCompute.cmake}, \texttt{VFE\_WITH\_VKC} ni \texttt{VFE\_VKC\_DIR}. Esto anula cualquier texto anterior de este archivo que diga lo contrario.
 \end{quote}
 
 \subsection{AUTHOR\textquotesingle S WORKING RULES (permanent; taken from musicAudioCreator, adapted; author msg 10)}\label{authors-working-rules-permanent-taken-from-musicaudiocreator-adapted-author-msg-10}
@@ -168,7 +167,7 @@ Dos copias = tipos incompatibles, símbolos duplicados y dos contextos de GPU. D
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \texttt{docs/00\_LEER\_PRIMERO\_vk\_compute.tex} (vk\_compute exists ONCE per project, never inside this repo).
+  \texttt{docs/00\_LEER\_PRIMERO\_vk\_compute.tex} (the engine no longer uses vk\_compute).
 \item
   \texttt{docs/01\_decisiones\_y\_respondido.tex}: who decided what, and "Ya respondido" (do NOT ask again what is answered).
 \item
@@ -204,7 +203,7 @@ Dos copias = tipos incompatibles, símbolos duplicados y dos contextos de GPU. D
 \item
   \textbf{Git:} use \texttt{git\_wrapper} (it commits everything and has no \texttt{status}/\texttt{init}). Careful: \texttt{git\_wrapper\ commit} stages ALL changes, including dirty submodule pointers: review \texttt{git\ status} first. \textbf{Never push, never add or change a remote without an explicit order.}
 \item
-  \textbf{vk\_compute exists once.} This repo never contains it as a submodule (see item 1 above). CMake must fail with a clear message if there are two copies or none where one is required.
+  \textbf{No external project (2026-12-28).} The engine uses neither \texttt{vk\_compute} nor any other repository; keep it that way.
 \item
   \textbf{Non-technical end user:} ship what works as a \texttt{.zst} package; no "run this with sudo" steps.
 \item
