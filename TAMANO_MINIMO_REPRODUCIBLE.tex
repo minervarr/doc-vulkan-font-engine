@@ -17,7 +17,7 @@ Por eso el nombre actual (\texttt{kMinReadableTextSizePx}, ``legible'') es incor
 Una caja negra: entra una fuente, sale un número, y el número debe ser preciso. El objetivo general es representar
 las letras con la mayor fidelidad posible.
 
-\section{Qué hace hoy la herramienta (\texttt{tools/min\_text\_size})}
+\section{El método antiguo, que las aplicaciones aún usan (\texttt{tools/min\_text\_size})}
 \begin{itemize}
   \item Dibuja cada glifo a 512 px por em y mide en píxeles enteros las tiras de píxeles cubiertos (más del 50\,\%),
         en filas y en columnas.
@@ -29,8 +29,29 @@ las letras con la mayor fidelidad posible.
         (HaranoAjiGothic-Regular 7,76 a 7,82; UnDinaruLight 9,48 a 9,31; NewCM10-Regular 18,29 a 18,62).
 \end{itemize}
 
+\section{La caja negra: \texttt{min\_text\_size -{}-exact fuente.otf}}
+Implementada el 2026-12-28 (\texttt{min\_feature.cc}, pruebas en \texttt{min\_feature\_test}). Imprime un solo
+número: los píxeles por em necesarios para que el trazo o hueco más fino de cualquier glifo mida \textbf{un píxel};
+por la salida de errores dice qué glifo lo decide. \texttt{-{}-exact-glyphs} lista todos los glifos.
+\begin{itemize}
+  \item Se mide sobre las curvas, sin píxeles: un rayo perpendicular al borde, hacia la tinta (trazo) y hacia el
+        vacío (hueco). Los contornos superpuestos se resuelven (relleno no cero).
+  \item Solo cuenta si los dos bordes se miran casi de frente (25 grados).
+  \item Las \textbf{puntas no cuentan}: una anchura que sigue estrechándose a lo largo del contorno hasta un punto
+        se descarta; sí cuentan los cuellos y los trazos o huecos que mantienen su anchura.
+\end{itemize}
+
+\section{Primer resultado (2026-12-28)}
+\begin{tabular}{lrrr}
+Fuente & letras y cifras básicas & 99\,\% de glifos & fuente entera\\\hline
+NewCM10-Book & 38 & 110 & 3482\\
+NewCM10-Regular & 53 & 94 & 1000\\
+\end{tabular}
+
+La fuente entera la deciden detalles de 1 unidad o menos en pocos glifos. Ejemplo comprobado dibujándolo:
+NewCM10, U+03D8, bajo la serifa hay una rendija blanca de unas 2 unidades y una lámina negra de 1 unidad.
+
 \section{Pendiente de decidir}
-Qué cuenta como detalle. Tomado al pie de la letra, una punta afilada tiene grosor cero y el tamaño saldría
-infinito; hace falta una regla geométrica (trazos y huecos que persisten a lo largo de una longitud, no las puntas)
-y un umbral en píxeles. Lo preciso es medirlo sobre las curvas de la fuente, no contando píxeles.
+Qué hacer con esos detalles (corregirlos en la fuente o aceptarlos) y qué número deben usar las aplicaciones.
+Hasta entonces siguen usando el método antiguo.
 \end{document}
